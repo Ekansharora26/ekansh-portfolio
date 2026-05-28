@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- SEO Meta Tags -->
+    <title>Ekansh Arora | Fullstack Developer Portfolio</title>
+    <meta name="description" content="Explore the interactive 3D portfolio of Ekansh Arora, a Fullstack Developer specializing in Computer Science, Artificial Intelligence, and Machine Learning." />
+    <meta name="keywords" content="Ekansh Arora, Fullstack Developer, BTech CSE, AI-ML, Three.js, WebGL, Developer Portfolio, Greater Noida" />
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- CSS Link -->
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <a href="#content-container" class="skip-link">Skip to main content</a>
+
+    <!-- Three.js Canvas Container -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Glassmorphic Loading Screen -->
+    <div id="loading-screen" class="loading-overlay">
+      <div class="loader-content">
+        <h1 class="loader-title">INITIALIZING SYSTEM</h1>
+        <div class="loader-bar-container">
+          <div id="loader-bar" class="loader-bar"></div>
+        </div>
+        <p class="loader-status">Loading 3D Constellation...</p>
+      </div>
+    </div>
+
+    <!-- Background Grid Effect -->
+    <div class="cyber-grid"></div>
+
+    <!-- Navigation Bar -->
+    <header class="glass-header">
+      <div class="nav-container">
+        <a href="#hero" class="nav-logo" id="nav-logo-btn">
+          <span class="logo-accent">&lt;</span>EKANSH.A<span class="logo-accent">/&gt;</span>
+        </a>
+        <nav class="nav-menu" id="nav-menu-container" aria-label="Main navigation">
+          <a href="#about" class="nav-link" id="link-about">About</a>
+          <a href="#skills" class="nav-link" id="link-skills">Skills</a>
+          <a href="#certificates" class="nav-link" id="link-certificates">Certificates</a>
+          <a href="#projects" class="nav-link" id="link-projects">Projects</a>
+          <a href="#contact" class="nav-link" id="link-contact">Contact</a>
+          <a href="#contact" class="nav-cta-btn" id="nav-cta-btn">Connect</a>
+        </nav>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="nav-drawer"
+        >
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+      </div>
+    </header>
+
+    <div id="nav-drawer" class="nav-drawer" aria-hidden="true">
+      <div class="nav-drawer-backdrop" id="nav-drawer-backdrop"></div>
+      <nav class="nav-drawer-panel" aria-label="Mobile navigation">
+        <a href="#about" class="nav-drawer-link">About</a>
+        <a href="#skills" class="nav-drawer-link">Skills</a>
+        <a href="#certificates" class="nav-drawer-link">Certificates</a>
+        <a href="#projects" class="nav-drawer-link">Projects</a>
+        <a href="#contact" class="nav-drawer-link">Contact</a>
+        <a href="#contact" class="nav-drawer-cta-btn" id="drawer-cta-btn">Connect</a>
+      </nav>
+    </div>
+
+    <!-- Scrollable Overlay Content -->
+    <main id="content-container">
+      
+      <!-- HERO SECTION -->
+      <section id="hero" class="section-container active-section">
+        <div class="hero-content">
+          
+          <h1 class="hero-title" id="hero-main-title">
+            EKANSH <span class="text-glow">ARORA</span>
+          </h1>
+          <p class="hero-subtitle">
+            I craft <span id="typing-text" class="accent-text"></span><span class="cursor">|</span>
+          </p>
+          <p class="hero-description">
+            Fusing full-stack engineering with Artificial Intelligence and Machine Learning to build high-performance, intelligent digital solutions.
+          </p>
+          <div class="hero-ctas">
+            <a href="#about" class="btn btn-primary" id="cta-explore">
+              Explore Space <i data-lucide="arrow-right" class="btn-icon"></i>
+            </a>
+            <a href="#contact" class="btn btn-secondary" id="cta-contact">
+              Get in Touch
+            </a>
+          </div>
+        </div>
+        <div class="scroll-down-indicator" id="hero-scroll-indicator">
+          <span class="scroll-mouse"><span class="scroll-wheel"></span></span>
+          <p class="scroll-text">SCROLL TO ORBIT</p>
+        </div>
+      </section>
+
+      <!-- ABOUT SECTION -->
+      <section id="about" class="section-container">
+        <div class="glass-card about-card">
+          <div class="card-header">
+            <div class="card-dot red"></div>
+            <div class="card-dot yellow"></div>
+            <div class="card-dot green"></div>
+            <span class="card-title-text">profile_details.sys</span>
+          </div>
+          <div class="card-body">
+            <div class="about-grid">
+              <div class="about-text-content">
+                <h2 class="section-heading">Hello, I'm Ekansh</h2>
+                <p class="about-paragraph">
+                  I am a Fullstack Developer and a B.Tech Computer Science student specializing in Artificial Intelligence and Machine Learning (AI-ML), currently in my 4th year. Based in Greater Noida, I enjoy building responsive web architectures and integrating smart machine learning models.
+                </p>
+                <p class="about-paragraph">
+                  My mission is to elevate standard web applications into intelligent, interactive experiences. Whether I'm building modern full-stack platforms or exploring neural network models, I aim for scalable design and robust logic.
+                </p>
+                <div class="stats-container parallax-element" data-speed="0.05">
+                  <div class="stat-box" id="stat-box-exp">
+                    <span class="stat-number text-glow" id="stat-exp">4th Year</span>
+                    <span class="stat-label">B.Tech CSE</span>
+                  </div>
+                  <div class="stat-box" id="stat-box-proj">
+                    <span class="stat-number text-glow" id="stat-proj">15+</span>
+                    <span class="stat-label">Projects</span>
+                  </div>
+                  <div class="stat-box" id="stat-box-contrib">
+                    <span class="stat-number text-glow" id="stat-contrib">AI-ML</span>
+                    <span class="stat-label">Specialization</span>
+                  </div>
+                </div>
+              </div>
+              <div class="about-visual-content">
+                <div class="avatar-frame">
+                  <img src="/src/assets/profile.jpg" alt="Ekansh Arora" class="profile-image" id="profile-img" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS SECTION -->
+      <section id="skills" class="section-container">
+        <h2 class="section-heading centered text-glow">SKILL CONSTELLATION</h2>
+        <p class="section-subheading centered">Interactive core competencies built across different domains.</p>
+        
+        <div class="skills-grid parallax-element" data-speed="0.05">
+          <!-- Skill Category 1 -->
+          <div class="glass-card skill-card" id="skill-cat-creative">
+            <div class="skill-category-header">
+              <i data-lucide="brain-circuit" class="skill-icon creative"></i>
+              <h3>AI & Machine Learning</h3>
+            </div>
+            <ul class="skill-list">
+              <li>
+                <div class="skill-info"><span>Python & ML Libs</span><span>85%</span></div>
+                <div class="skill-progress-bg"><div class="skill-progress-bar creative-bar" style="width: 85%"></div></div>
+              </li>
+              <li>
+                <div class="skill-info"><span>Neural Networks</span><span>75%</span></div>
+                <div class="skill-progress-bg"><div class="skill-progress-bar creative-bar" style="width: 75%"></div></div>
+              </li>
+              <li>
+                <div class="skill-info"><span>Data Analysis</span><span>80%</span></div>
+                <div class="skill-progress-bg"><div class="skill-progress-bar creative-bar" style="width: 80%"></div></div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Skill Category 2 -->
+          <div class="glass-card skill-card" id="skill-cat-frontend">
+            <div class="skill-category-header">
+              <i data-lucide="code-2" class="skill-icon frontend"></i>
+              <h3>Frontend Dev</h3>
+            </div>
+            <ul class="skill-list">
+              <li>
+                <div class="skill-info"><span>HTML5 / CSS3 / JS</span><span>90%</span></div>
+                <div class="skill-progress-bg"><div class="skill-progress-bar frontend-bar" style="width: 90%"></div></div>
+              </li>
+              <li>
+                <div class="skill-info"><span>React.js & Tailwind</span><span>85%</span></div>
+                <div class="skill-progress-bg"><div class="skill-progress-bar frontend-bar" style="width: 85%"></div></div>
+              </li>
+              <li>
+                <div class="skill-info"><span>Three.js / WebGL</span><span>70%</span></div>
+                <div class="skill-progress-bg"><div class="skill-progress-bar frontend-bar" style="width: 70%"></div></div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Skill Category 3 -->
+          <div class="glass-card skill-card" id="skill-cat-backend">
+            <div class="skill-category-header">
+              <i data-lucide="database" class="skill-icon backend"></i>
+              <h3>Backend & Core</h3>
+            </div>
+            <ul class="skill-list">
+              <li>
+                <div class="skill-info"><span>Node.js / Express</span><span>80%</span></div>
+                <div class="skill-progress-bg"><div class="skill-progress-bar backend-bar" style="width: 80%"></div></div>
+              </li>
+              <li>
+                <div class="skill-info"><span>Databases (SQL/NoSQL)</span><span>85%</span></div>
+                <div class="skill-progress-bg"><div class="skill-progress-bar backend-bar" style="width: 85%"></div></div>
+              </li>
+              <li>
+                <div class="skill-info"><span>Git & REST APIs</span><span>90%</span></div>
+                <div class="skill-progress-bg"><div class="skill-progress-bar backend-bar" style="width: 90%"></div></div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- CERTIFICATES SECTION -->
+      <section id="certificates" class="section-container">
+        <h2 class="section-heading centered text-glow">PROFESSIONAL CREDENTIALS</h2>
+        <p class="section-subheading centered">Verified certifications in software development, cloud computing, and AI-ML.</p>
+        
+        <div class="certificates-grid parallax-element" data-speed="0.06">
+          
+          <!-- Certificate Card 1 -->
+          <div class="glass-card cert-card" id="cert-card-ml">
+            <div class="card-header">
+              <div class="card-dot red"></div>
+              <div class="card-dot yellow"></div>
+              <div class="card-dot green"></div>
+              <span class="card-title-text">credential_deeplearning.sys</span>
+            </div>
+            <div class="card-body cert-body">
+              <div class="cert-icon-container">
+                <i data-lucide="award" class="cert-icon ml-cert"></i>
+              </div>
+              <div class="cert-info">
+                <h3 class="cert-title">Machine Learning Specialization</h3>
+                <p class="cert-issuer">Stanford & DeepLearning.AI</p>
+                <p class="cert-date">Issued May 2025</p>
+                <a href="https://coursera.org/verify/specialization/ML" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary cert-verify-btn" id="verify-cert-ml">
+                  Verify Credentials <i data-lucide="shield-check" class="btn-icon-sm"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Certificate Card 2 -->
+          <div class="glass-card cert-card" id="cert-card-aws">
+            <div class="card-header">
+              <div class="card-dot red"></div>
+              <div class="card-dot yellow"></div>
+              <div class="card-dot green"></div>
+              <span class="card-title-text">credential_aws.sys</span>
+            </div>
+            <div class="card-body cert-body">
+              <div class="cert-icon-container">
+                <i data-lucide="cloud" class="cert-icon cloud-cert"></i>
+              </div>
+              <div class="cert-info">
+                <h3 class="cert-title">AWS Solutions Architect</h3>
+                <p class="cert-issuer">Amazon Web Services (AWS)</p>
+                <p class="cert-date">Issued Oct 2025</p>
+                <a href="https://aws.amazon.com/verification" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary cert-verify-btn" id="verify-cert-aws">
+                  Verify Credentials <i data-lucide="shield-check" class="btn-icon-sm"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Certificate Card 3 -->
+          <div class="glass-card cert-card" id="cert-card-tf">
+            <div class="card-header">
+              <div class="card-dot red"></div>
+              <div class="card-dot yellow"></div>
+              <div class="card-dot green"></div>
+              <span class="card-title-text">credential_google.sys</span>
+            </div>
+            <div class="card-body cert-body">
+              <div class="cert-icon-container">
+                <i data-lucide="binary" class="cert-icon tf-cert"></i>
+              </div>
+              <div class="cert-info">
+                <h3 class="cert-title">TensorFlow Developer Certificate</h3>
+                <p class="cert-issuer">Google & TensorFlow</p>
+                <p class="cert-date">Issued Feb 2026</p>
+                <a href="https://www.credential.net/verify" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary cert-verify-btn" id="verify-cert-tf">
+                  Verify Credentials <i data-lucide="shield-check" class="btn-icon-sm"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Certificate Card 4 -->
+          <div class="glass-card cert-card" id="cert-card-dl">
+            <div class="card-header">
+              <div class="card-dot red"></div>
+              <div class="card-dot yellow"></div>
+              <div class="card-dot green"></div>
+              <span class="card-title-text">credential_deeplearning_ai.sys</span>
+            </div>
+            <div class="card-body cert-body">
+              <div class="cert-icon-container">
+                <i data-lucide="cpu" class="cert-icon dl-cert"></i>
+              </div>
+              <div class="cert-info">
+                <h3 class="cert-title">Deep Learning Specialization</h3>
+                <p class="cert-issuer">DeepLearning.AI</p>
+                <p class="cert-date">Issued Jan 2026</p>
+                <a href="https://coursera.org/verify/specialization/DL" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary cert-verify-btn" id="verify-cert-dl">
+                  Verify Credentials <i data-lucide="shield-check" class="btn-icon-sm"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Certificate Card 5 -->
+          <div class="glass-card cert-card" id="cert-card-meta">
+            <div class="card-header">
+              <div class="card-dot red"></div>
+              <div class="card-dot yellow"></div>
+              <div class="card-dot green"></div>
+              <span class="card-title-text">credential_meta.sys</span>
+            </div>
+            <div class="card-body cert-body">
+              <div class="cert-icon-container">
+                <i data-lucide="code" class="cert-icon meta-cert"></i>
+              </div>
+              <div class="cert-info">
+                <h3 class="cert-title">Meta Front-End Developer</h3>
+                <p class="cert-issuer">Meta (Facebook)</p>
+                <p class="cert-date">Issued Dec 2025</p>
+                <a href="https://coursera.org/verify/professional-cert/meta" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary cert-verify-btn" id="verify-cert-meta">
+                  Verify Credentials <i data-lucide="shield-check" class="btn-icon-sm"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Certificate Card 6 -->
+          <div class="glass-card cert-card" id="cert-card-ibm">
+            <div class="card-header">
+              <div class="card-dot red"></div>
+              <div class="card-dot yellow"></div>
+              <div class="card-dot green"></div>
+              <span class="card-title-text">credential_ibm.sys</span>
+            </div>
+            <div class="card-body cert-body">
+              <div class="cert-icon-container">
+                <i data-lucide="database" class="cert-icon ibm-cert"></i>
+              </div>
+              <div class="cert-info">
+                <h3 class="cert-title">Data Science Professional</h3>
+                <p class="cert-issuer">IBM</p>
+                <p class="cert-date">Issued Nov 2025</p>
+                <a href="https://coursera.org/verify/professional-cert/ibm" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary cert-verify-btn" id="verify-cert-ibm">
+                  Verify Credentials <i data-lucide="shield-check" class="btn-icon-sm"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </section>
+
+      <!-- PROJECTS SECTION -->
+      <section id="projects" class="section-container">
+        <h2 class="section-heading centered text-glow">FEATURED PROJECTS</h2>
+        <p class="section-subheading centered">Hover cards to tilt them in 3D perspective.</p>
+
+        <!-- Project Filter Buttons -->
+        <div class="project-filters">
+          <button class="filter-btn active" data-filter="all" id="filter-btn-all">All Projects</button>
+          <button class="filter-btn" data-filter="creative" id="filter-btn-creative">AI & 3D</button>
+          <button class="filter-btn" data-filter="web" id="filter-btn-web">Fullstack</button>
+        </div>
+
+        <div class="projects-grid" id="projects-grid-container">
+          
+          <!-- Project 1 Wrapper -->
+          <div class="project-parallax-wrapper parallax-element" data-speed="0.05">
+            <div class="glass-card project-card tilt-element" data-category="creative" id="project-card-solar">
+              <div class="project-image-placeholder creative-bg">
+                <span class="project-mesh-effect"></span>
+                <div class="project-badge">3D / WebGL</div>
+              </div>
+              <div class="project-info-content">
+                <h3 class="project-title">Solar System Explorer</h3>
+                <p class="project-desc">Interactive 3D solar system with orbiting planets, camera controls, and a space-themed UI built with JavaScript and WebGL.</p>
+                <div class="project-tags">
+                  <span class="tag">Three.js</span>
+                  <span class="tag">JavaScript</span>
+                  <span class="tag">Vercel</span>
+                </div>
+                <div class="project-actions">
+                  <a href="https://solarsystem-tau-lyart.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary" id="btn-demo-solar">
+                    Launch App <i data-lucide="external-link" class="btn-icon-sm"></i>
+                  </a>
+                  <a href="https://github.com/Ekansharora26/Project-Solar-System" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary" id="btn-code-solar" aria-label="Code for Solar System Explorer">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 2 Wrapper -->
+          <div class="project-parallax-wrapper parallax-element" data-speed="0.12">
+            <div class="glass-card project-card tilt-element" data-category="web" id="project-card-market">
+              <div class="project-image-placeholder web-bg">
+                <span class="project-mesh-effect"></span>
+                <div class="project-badge">Fullstack</div>
+              </div>
+              <div class="project-info-content">
+                <h3 class="project-title">Market Mirror</h3>
+                <p class="project-desc">Market analytics web app with live data views, dashboards, and a modern TypeScript frontend deployed on Vercel.</p>
+                <div class="project-tags">
+                  <span class="tag">TypeScript</span>
+                  <span class="tag">React</span>
+                  <span class="tag">Vercel</span>
+                </div>
+                <div class="project-actions">
+                  <a href="https://market-mirror-delta.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary" id="btn-demo-market">
+                    Launch App <i data-lucide="external-link" class="btn-icon-sm"></i>
+                  </a>
+                  <a href="https://github.com/Ekansharora26/Market-mirror" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary" id="btn-code-market" aria-label="Code for Market Mirror">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 3 Wrapper -->
+          <div class="project-parallax-wrapper parallax-element" data-speed="0.08">
+            <div class="glass-card project-card tilt-element" data-category="web" id="project-card-lumzy">
+              <div class="project-image-placeholder creative-bg-alt">
+                <span class="project-mesh-effect"></span>
+                <div class="project-badge">Product Site</div>
+              </div>
+              <div class="project-info-content">
+                <h3 class="project-title">Lumzy Website</h3>
+                <p class="project-desc">Responsive product marketing site with polished layouts, animations, and production deployment for the Lumzy brand.</p>
+                <div class="project-tags">
+                  <span class="tag">JavaScript</span>
+                  <span class="tag">CSS</span>
+                  <span class="tag">Vercel</span>
+                </div>
+                <div class="project-actions">
+                  <a href="https://lumzy-website.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary" id="btn-demo-lumzy">
+                    Launch App <i data-lucide="external-link" class="btn-icon-sm"></i>
+                  </a>
+                  <a href="https://github.com/Ekansharora26/LumzyWebsite" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary" id="btn-code-lumzy" aria-label="Code for Lumzy Website">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT SECTION -->
+      <section id="contact" class="section-container">
+        <div class="glass-card contact-card">
+          <div class="card-header">
+            <div class="card-dot red"></div>
+            <div class="card-dot yellow"></div>
+            <div class="card-dot green"></div>
+            <span class="card-title-text">transmission_signal.sys</span>
+          </div>
+          <div class="card-body">
+            <div class="contact-grid">
+              
+              <div class="contact-info-panel parallax-element" data-speed="0.04">
+                <h2 class="section-heading text-glow">START A PROJECT</h2>
+                <p class="contact-sub">Have a vision? Let's bring it into 3D dimensions.</p>
+                <p class="contact-body-text">
+                  Feel free to send a message. I am currently open to internship opportunities, full-time roles, or collaborations.
+                </p>
+                <div class="contact-details">
+                  <div class="contact-detail-item">
+                    <i data-lucide="mail" class="contact-icon"></i>
+                    <a href="mailto:aroraekansh839@gmail.com" class="text-glow" style="color: inherit; text-decoration: none;">aroraekansh839@gmail.com</a>
+                  </div>
+                  <div class="contact-detail-item">
+                    <i data-lucide="map-pin" class="contact-icon"></i>
+                    <span>Greater Noida, India</span>
+                  </div>
+                </div>
+                <div class="social-links">
+                  <a href="https://github.com/Ekansharora26" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Github">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-icon"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                  </a>
+                  <a href="https://www.linkedin.com/in/ekansh-arora-15aa20237" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-icon"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                  </a>
+                </div>
+              </div>
+              
+              <div class="contact-form-panel parallax-element" data-speed="0.09">
+                <form id="contact-form" novalidate>
+                  <div class="form-group">
+                    <label for="contact-name">Name</label>
+                    <input type="text" id="contact-name" name="name" placeholder="Enter your identity" required />
+                    <span class="error-msg" id="error-name">Name is required.</span>
+                  </div>
+                  <div class="form-group">
+                    <label for="contact-email">Email Address</label>
+                    <input type="email" id="contact-email" name="email" placeholder="you@domain.com" required />
+                    <span class="error-msg" id="error-email">A valid email is required.</span>
+                  </div>
+                  <div class="form-group">
+                    <label for="contact-message">Signal Message</label>
+                    <textarea id="contact-message" name="message" rows="5" placeholder="Write your message details..." required></textarea>
+                    <span class="error-msg" id="error-message">Message cannot be empty.</span>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-full" id="btn-submit-contact">
+                    Transmit Message <i data-lucide="send" class="btn-icon"></i>
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="portfolio-footer">
+        <p class="footer-copy">&copy; 2026 Ekansh Arora.</p>
+      </footer>
+    </main>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-overlay" role="status" aria-live="polite">
+      <div class="toast-card glass-card" id="toast-card">
+        <i data-lucide="check-circle" class="toast-icon" id="toast-icon"></i>
+        <div class="toast-content">
+          <span class="toast-title" id="toast-title">Transmission Successful</span>
+          <span class="toast-desc" id="toast-desc">Your message has been uploaded to the network.</span>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.511.0/dist/umd/lucide.min.js" crossorigin="anonymous"></script>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
